@@ -1,82 +1,87 @@
-# Joyle Deep Tech: Website Institucional
+# Joyle Deep Tech — Site institucional
 
-Portal institucional e vitrine tecnológica da Joyle Deep Tech, empresa especializada em pesquisa científica aplicada e desenvolvimento de polímeros avançados para a indústria.
+> Site institucional da Joyle Deep Tech, empresa de pesquisa aplicada e desenvolvimento de polímeros avançados para a indústria.
 
-[![Stack: Vanilla HTML5/CSS3/JS](https://img.shields.io/badge/Stack-Vanilla%20Web-orange.svg)](https://developer.mozilla.org/)
-[![Design: Dark Deep Tech](https://img.shields.io/badge/Design-High--Contrast%20Dark-darkgreen.svg)](https://github.com/VituColombo0/Joyle)
-[![Web Server: Apache / Nginx](https://img.shields.io/badge/Server-Apache%20%2F%20Static-red.svg)](.htaccess)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![HTML/CSS/JS](https://img.shields.io/badge/stack-HTML%20·%20CSS%20·%20JS-orange) ![Servidor](https://img.shields.io/badge/servidor-Apache%20%2F%20estático-red) ![Licença MIT](https://img.shields.io/badge/licença-MIT-green)
 
----
+![Página inicial](public/assets/img/image.png)
 
-## Sobre a Joyle Deep Tech
+## Sobre
 
-A **Joyle Deep Tech** opera na intersecção entre a ciência de materiais fundamental e sua aplicação industrial escalável. Focada no design molecular de novos compostos poliméricos, a empresa transforma pesquisas laboratoriais em soluções de engenharia voltadas à sustentabilidade, resistência mecânica extrema e condutividade customizada.
+A Joyle Deep Tech trabalha entre a ciência de materiais e a aplicação industrial em escala: design
+molecular de novos polímeros, compósitos e consultoria científica. Este repositório é o site da
+empresa, feito em HTML, CSS e JavaScript puros, sem framework e sem etapa de build.
 
-### Linhas de Pesquisa e Atuação
-- **Engenharia Molecular de Polímeros:** Síntese e funcionalização de cadeias macromoleculares sob medida.
-- **Desenvolvimento de Materiais Compósitos:** Novos compósitos para aplicações automotivas, aeroespaciais e biomédicas.
-- **Consultoria Científica Especializada:** Apoio a times de P&D em modelagem físico-química e testes de caracterização.
+**Áreas de atuação apresentadas no site**
 
----
+- Engenharia molecular de polímeros: síntese e funcionalização de cadeias sob medida.
+- Materiais compósitos para os setores automotivo, aeroespacial e biomédico.
+- Consultoria científica em modelagem físico-química e caracterização.
 
-## Arquitetura e Engenharia Front-End
+## Funcionalidades
 
-O portal foi concebido com foco em máxima performance de carregamento, responsividade e estética visual sóbria alinhada ao setor *Deep Tech*:
+- Apresenta as seções Início, Serviços, Sobre, Relacionamento e Contato.
+- Anima o fundo com partículas e revela elementos ao rolar a página.
+- Envia o formulário de contato pelo Formspree.
+- Adapta o layout a desktop, tablet e celular.
+- Configura tipos MIME e cache longo de imagens e fontes pelo `.htaccess` (Apache).
 
-- **Zero Dependências Externas de Runtime:** Código-fonte limpo em HTML5 semântico, folhas de estilo CSS3 nativas e JavaScript modular sem frameworks intermediários.
-- **Design System Temático:** Interface escura (*Dark Mode*) com tipografia limpa e acentos em verde fluorescente, refletindo inovação biotecnológica e precisão laboratorial.
-- **Otimização de Servidor (`.htaccess`):** Regras prontas para servidores Apache habilitando compressão Gzip (`mod_deflate`), políticas de cache estrito para imagens e fontes (`mod_expires`) e cabeçalhos de segurança HTTP.
-- **Design Totalmente Responsivo:** Grid fluido adaptado para resoluções de desktop, tablets e smartphones.
+## Requisitos
 
----
+- Navegador moderno.
+- Para servir localmente: Python 3 **ou** Node.js (`npx`).
+- Para produção: qualquer servidor estático (Apache aproveita o `.htaccess`).
 
-## Estrutura do Repositório
+## Instalação
 
-```text
-Joyle/
-├── index.html          # Estrutura semântica principal e seções institucionais
-├── .htaccess           # Diretrizes de compressão Gzip, cache e segurança Apache
-├── public/             # Imagens corporativas, diagramas moleculares e favicons
-├── src/                # Folhas de estilo modularizadas e fontes customizadas
-├── scripts/            # Controladores de animação, scroll suave e formulários
-├── LICENSE             # Termos de licenciamento do projeto
-└── README.md           # Documentação técnica
-```
+1. Clone o repositório:
 
----
+   ```bash
+   git clone https://github.com/VituColombo0/Joyle.git
+   ```
 
-## Como Executar Localmente
+2. Entre na pasta:
 
-Como a aplicação não requer processos de compilação ou transpiladores, basta servi-la estaticamente:
+   ```bash
+   cd Joyle
+   ```
 
-### Usando Python 3
+## Uso
+
+Sirva a pasta e abra `http://localhost:3000`:
 
 ```bash
-# Clone o repositório
-git clone https://github.com/VituColombo0/Joyle.git
-cd Joyle
-
-# Inicie o servidor HTTP local
 python3 -m http.server 3000
 ```
-Acesse `http://localhost:3000` no navegador.
 
-### Usando Node.js (npx)
+Ou com Node.js:
 
 ```bash
 npx serve .
 ```
 
----
+**Publicação**
 
-## Publicação em Produção
+- **Apache (hospedagem compartilhada/VPS):** envie os arquivos; o `.htaccess` já define MIME e cache.
+- **Nginx, Vercel, GitHub Pages:** funciona direto; no Nginx, reproduza as regras de cache com `expires`.
 
-- **Hospedagem Compartilhada / VPS com Apache:** O arquivo `.htaccess` incluso ativa automaticamente a compressão de texto e cabeçalhos de expiração de assets.
-- **Nginx / Vercel / GitHub Pages:** Compatível nativamente; para Nginx, recomenda-se transpor as regras de cache do `.htaccess` para as diretivas `gzip` e `expires` no bloco `server`.
+## Estrutura do projeto
 
----
+```text
+Joyle/
+├── index.html      # página única com todas as seções
+├── .htaccess       # MIME e cache (Apache)
+├── public/         # imagens, estruturas moleculares (SVG) e favicons
+├── src/
+│   ├── css/        # estilos por seção (hero, navbar, services, contact…)
+│   └── js/         # animações, partículas, navbar e formulário
+└── scripts/        # utilitários Python antigos de manutenção (.py.txt)
+```
+
+## Equipe
+
+Desenvolvido por Victor Colombo para a Joyle Deep Tech.
 
 ## Licença
 
-Este projeto é distribuído sob a licença MIT. Consulte [LICENSE](LICENSE) para mais detalhes.
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
